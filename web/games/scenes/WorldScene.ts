@@ -23,8 +23,8 @@ export default class WorldScene extends Phaser.Scene {
   walls!: Phaser.Physics.Arcade.StaticGroup;
 
   preload() {
-    this.load.image("player", "/player.jpeg");
-    this.load.image("tiles", "/tiles.webp");
+    this.load.image("player", "/player.png");
+    this.load.image("tiles", "/tiles.jpg");
   }
 
   create() {
