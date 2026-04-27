@@ -29,30 +29,30 @@ export default class WorldScene extends Phaser.Scene {
 
   create() {
     const spawn = getSpawn();
-    // ✅ PLAYER
+    // PLAYER
    this.player = this.physics.add.sprite(spawn.x, spawn.y, "player");
     this.player.setScale(0.5);
     this.player.setCollideWorldBounds(true);
 
-    // 🔥 REAL SMOOTH MOVEMENT
+    // REAL SMOOTH MOVEMENT
     this.player.setDamping(true);
     this.player.setDrag(0.95);
     this.player.setMaxVelocity(200);
 
-    // 👇 groups
+    // groups
     this.otherGroup = this.physics.add.group();
     this.walls = this.physics.add.staticGroup();
 
-    // 👇 map
+    // map
     this.createWalls();
 
-    // ✅ COLLISIONS
+    // COLLISIONS
     this.physics.add.collider(this.player, this.walls);
     this.physics.add.collider(this.player, this.otherGroup);
 
     this.cursors = this.input.keyboard!.createCursorKeys();
 
-    // ✅ SOCKET HANDLER
+    // SOCKET HANDLER
     const handler = async (event: MessageEvent) => {
       const data = JSON.parse(event.data);
 
@@ -97,13 +97,13 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   createWalls() {
-    // boundaries
+    
     this.walls.create(400, 0, "tiles").setScale(20, 1).refreshBody();
     this.walls.create(400, 600, "tiles").setScale(20, 1).refreshBody();
     this.walls.create(0, 300, "tiles").setScale(1, 20).refreshBody();
     this.walls.create(800, 300, "tiles").setScale(1, 20).refreshBody();
 
-    // obstacle
+    
     this.walls.create(400, 300, "tiles").setScale(3, 3).refreshBody();
   }
 
@@ -112,10 +112,10 @@ export default class WorldScene extends Phaser.Scene {
 
     const speed = 200;
 
-    // ✅ RESET VELOCITY
+    // RESET VELOCITY
     this.player.setVelocity(0);
 
-    // ✅ SMOOTH PHYSICS MOVEMENT
+    // SMOOTH PHYSICS MOVEMENT
     if (this.cursors.left.isDown) {
       this.player.setVelocityX(-speed);
     } else if (this.cursors.right.isDown) {
@@ -128,7 +128,7 @@ export default class WorldScene extends Phaser.Scene {
       this.player.setVelocityY(speed);
     }
 
-    // ✅ SEND INPUT TO SERVER
+    // SEND INPUT TO SERVER
     send({
       type: "INPUT",
       left: this.cursors.left.isDown,
@@ -158,14 +158,14 @@ export default class WorldScene extends Phaser.Scene {
     ids.forEach((id) => {
       const data = players[id];
 
-      // ✅ SELF (server correction)
+      // SELF (server correction)
       if (id === this.userId) {
         this.player.x = Phaser.Math.Linear(this.player.x, data.x, 0.2);
         this.player.y = Phaser.Math.Linear(this.player.y, data.y, 0.2);
         return;
       }
 
-      // ✅ NEW PLAYER
+      // NEW PLAYER
       if (!this.otherPlayers.has(id)) {
         const sprite = this.physics.add.sprite(data.x, data.y, "player");
         sprite.body.setAllowGravity(false);
@@ -173,7 +173,7 @@ export default class WorldScene extends Phaser.Scene {
         sprite.body.setVelocity(0, 0);
 
         sprite.setScale(0.4);
-        sprite.body.enable = false; // 🔥 IMPORTANT (no physics)
+        sprite.body.enable = false; 
 
         this.otherGroup.add(sprite);
 
